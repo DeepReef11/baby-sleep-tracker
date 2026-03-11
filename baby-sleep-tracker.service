@@ -1,0 +1,16 @@
+[Unit]
+Description=Baby Sleep Tracker
+After=network.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=services
+Environment=PYTHONUNBUFFERED=1
+WorkingDirectory=/home/services/baby-sleep
+ExecStart=/usr/bin/python3 /home/services/baby-sleep/baby_sleep_tracker.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
